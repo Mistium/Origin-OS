@@ -23,7 +23,7 @@ Actively developed for over 3 years, originOS is built to be both powerful and e
 ## Links
 
 [Use originOS](https://origin.mistium.com)<br>
-[Learn OSL](https://osl.mistium.com)<br>
+[Learn OSL](https://osl-lang.org)<br>
 [Chat with the community](https://originchats.mistium.com)<br>
 [Support Me!](https://ko-fi.com/mistium/tip)
 
