@@ -26,20 +26,22 @@ array digits = [
   1,2,3,4,5,6,7,8,9,0
 ].map(v -> v.toStr())
 
-local edit_file @= (name) -> (
+local file_path = ""
+
+local read_file @= (name) -> (
   string dir = terminal.resolvePath(name)
   file "exists" dir
   if exists (
-    file_name = open(dir, ["name", "type"]).join("")
-    textf @= open(dir).split("\n")
-  ) else (
-    file_name = name
-    textf = [""]
+    return {path: dir, name: open(dir, ["name", "type"]).join(""), lines: open(dir).split("\n")}
   )
+  return {path: dir, name: name, lines: [""]}
 )
 
 if args[1].len > 0 (
-  edit_file(args[1])
+  local new_file = read_file(args[1])
+  file_path = new_file.path
+  file_name = new_file.name
+  textf @= new_file.lines
 )
 
 while true (
@@ -215,19 +217,22 @@ while true (
           
         switch parts[1] (
           case "e"
-            edit_file(parts[2])
+            local new_file = read_file(parts[2])
+            file_path = new_file.path
+            file_name = new_file.name
+            textf @= new_file.lines
+            cmd = ""
             break
           case "wq"
           case "w"
-            file "open" dir "onlyaccess"
-            if loaded_file == 0 (
+            if file_path == "" (
               cmd = "E32: No file name"
               break
             )
             string joined @= textf.join("\n")
-            file "set" 4 joined
+            file "set_file" file_path joined
             cmd = "\"" ++ file_name ++ "\" " ++ textf.len ++ "L, " ++ joined.len ++ "B written"
-            if cmd == "wq" (
+            if parts[1] == "wq" (
               terminal.lines @= term_lines
               return
             )
