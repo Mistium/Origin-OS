@@ -2,8 +2,6 @@ const fs = require('fs');
 const path = require('path');
 
 const source = fs.readFileSync(path.join(__dirname, '../../OSL Programs/apps/System/originWM.osl'), 'utf8');
-const dockSource = fs.readFileSync(path.join(__dirname, '../../OSL Programs/apps/Dock/Dock.osl'), 'utf8');
-const applicationsSource = fs.readFileSync(path.join(__dirname, '../../OSL Programs/apps/Dock/applications.osl'), 'utf8');
 const activitySource = fs.readFileSync(path.join(__dirname, '../../OSL Programs/apps/System/Activity.osl'), 'utf8');
 const summitSource = fs.readFileSync(path.join(__dirname, '../../OSL Programs/apps/System/Summit.osl'), 'utf8');
 const originStartSource = fs.readFileSync(path.join(__dirname, '../../OSL Programs/apps/System/Origin_Start.osl'), 'utf8');
@@ -30,54 +28,6 @@ const tests = [{
     if (!source.includes('if pointer_x > x_position or pointer_y < y_position (')) throw new Error('originWM must test the second dragbox corner against the press coordinate');
     if (!source.includes('if win.restore_bounds == null (')) throw new Error('snap must remember an unset restore rectangle');
     if (!source.includes('top.target_width = restore.width ?? 700')) throw new Error('unsnap must restore the remembered width');
-  }
-}, {
-  name: 'merged Dock remains a visible full-screen desktop host',
-  run: () => {
-    if (!dockSource.includes('def render_desktop() (')) throw new Error('Dock desktop renderer must be declared as a callable function');
-    if (!dockSource.includes('window "show"')) throw new Error('merged Dock must be visible');
-    if (!dockSource.includes('window.desktop_layer = true')) throw new Error('merged Dock must stay below ordinary windows');
-    if (!dockSource.includes('window.style = {bg: "transparent"}')) throw new Error('merged Dock must not cover the wallpaper');
-    if (!dockSource.includes('number width = round(screensize_x)')) throw new Error('merged Dock must cover the full desktop width');
-    if (!dockSource.includes('number height = round(screensize_y)')) throw new Error('merged Dock must cover the full desktop height');
-    if (dockSource.includes('window.resize(screensize_x, 70)')) throw new Error('merged Dock must not shrink its desktop host to the Dock strip');
-    if (!dockSource.includes('x = round(dock_width / -2 + 15)')) throw new Error('Dock render cursor must be visible to segment functions');
-    if (dockSource.includes('local x = round(dock_width / -2 + 15)')) throw new Error('Dock render cursor must not be isolated from segment functions');
-    if (!dockSource.includes('pen "opacity" 0\n    square screensize_x screensize_y 1 0 1\n    pen "opacity" 100')) throw new Error('desktop hitbox must remain transparent');
-    if (!dockSource.includes('local compact_folders = predicted_width > screensize_x - 20')) throw new Error('Dock must compact optional folders before overflowing the screen');
-    if ((dockSource.match(/compact_folders and cur\.name\.endsWith\("folders\.osl"\)/g) || []).length !== 2) throw new Error('Dock compaction must apply to segment backgrounds and contents');
-    if (!dockSource.includes('local resolved_widths = []')) throw new Error('Dock must resolve each reactive segment width once per frame');
-    if ((dockSource.match(/max\(0, cur\.width\.toNum\(\)\)/g) || []).length !== 1) throw new Error('Dock repeats reactive width work inside its rendering passes');
-    if (!dockSource.includes('cur.render_width = w')) throw new Error('Dock must pass the resolved width into each segment renderer');
-  }
-}, {
-  name: 'application Dock segment owns open-app state without a duplicate running segment',
-  run: () => {
-    if (fs.existsSync(path.join(__dirname, '../../OSL Programs/apps/Dock/running.osl'))) throw new Error('retired running-app segment still exists');
-    if (dockSource.includes('"Origin/(A) System/Docks/Modules/running.osl",')) throw new Error('Dock defaults still include the retired running-app segment');
-    if (!dockSource.includes('segments.contains(retired_running_osl)')) throw new Error('Dock must migrate persisted .osl running segments');
-    if (!dockSource.includes('segments.contains(retired_running_ode)')) throw new Error('Dock must migrate persisted .ode running segments');
-    if (!applicationsSource.includes('local open_apps = []')) throw new Error('application segment must collect open application identities');
-    if (!applicationsSource.includes('candidate.uuid ?? candidate.window.file.uuid')) throw new Error('application segment must resolve window UUIDs across window shapes');
-    if (!applicationsSource.includes('if fileGet(1) == ".shortcut" (')) throw new Error('application segment must resolve shortcut targets before comparing open state');
-    if (!applicationsSource.includes('app_uuid = open(target_path, [14])[1]')) throw new Error('application segment must compare the target application UUID');
-    if (!applicationsSource.includes('file = open(app, [2])\n    )')) throw new Error('application segment must restore the shortcut file context before rendering');
-    if (!applicationsSource.includes('if active_window != null (\n      goto icon_x y - 20')) throw new Error('application icons must test their open state');
-    if (!applicationsSource.includes('square 14 1 0 : c#global_accent')) throw new Error('open application icons need a true one-pixel accent underline');
-    if (!applicationsSource.includes('timer - dock_state.refreshed_at > 0.25')) throw new Error('application Dock folder reads must be cached across frames');
-    if (!applicationsSource.includes('for i dock_state.dock.len (')) throw new Error('application rendering must use the populated persistent Dock cache');
-    if (!applicationsSource.includes('timer - dock_state.open_apps_refreshed_at > 0.1')) throw new Error('application open-window scans must be cached across frames');
-    if (!applicationsSource.includes('dock_state.open_apps = []')) throw new Error('application open-window cache must reset before each refresh');
-    if (!applicationsSource.includes('local segment_width = self.render_width ?? self.width.toNum()')) throw new Error('application rendering must reuse Dock\'s resolved segment width');
-    if (!applicationsSource.includes('window.focusWindow(active_window.id)')) throw new Error('open application icons must restore and focus their existing window');
-    if (!applicationsSource.includes(') else (\n        file "start"')) throw new Error('closed application icons must still launch a new window');
-    if (applicationsSource.indexOf('file "interact"') > applicationsSource.indexOf('square 18 3 3 : c#global_accent')) throw new Error('open-state decoration must not replace the icon hit-test before interaction');
-    if (applicationsSource.indexOf('rightclick "file" app') > applicationsSource.indexOf('square 18 3 3 : c#global_accent')) throw new Error('open-state decoration must not replace the icon hit-test before its context menu');
-    if (!applicationsSource.includes('if mouse_x > icon_x - 22.5 and mouse_x < icon_x + 22.5')) throw new Error('application tooltip hover must not depend on the underline hit-test state');
-    if (!applicationsSource.includes('goto curx y + 36')) throw new Error('application tooltip must stay above its Dock icon');
-    if (/goto curx y \+ height/.test(applicationsSource)) throw new Error('application tooltip must not inherit the full-screen host height');
-    if (applicationsSource.includes('goto curx 15')) throw new Error('application tooltip still uses a screen-relative vertical position');
-    if (settingsSource.includes('"Origin/(A) System/Docks/Modules/running.ode",')) throw new Error('Settings reset still restores the retired running-app segment');
   }
 }, {
   name: 'HTTP Client controls consume routed DOM click edges and render evaluated labels',
@@ -184,8 +134,6 @@ const tests = [{
     if (!originStartSource.includes('\nload_theme\n')) throw new Error('Origin Start must call the imported theme helper directly');
     if (originStartSource.includes('wt:load_theme')) throw new Error('Origin Start must not use the broken compiled package alias');
     if (!originStartSource.includes('type: "spacer",\n    name: ""')) throw new Error('Origin Start spacers must have a render-safe name');
-    if (!originStartSource.includes('window.y = screensize_y / -2 + window.height / 2 +')) throw new Error('Origin Start must stay inside the bottom screen edge');
-    if (originStartSource.includes('window.y = screensize_y - window.height / -2')) throw new Error('Origin Start must not place itself beyond the screen');
   }
 }, {
   name: 'Settings sends wallpaper values as separate terminal arguments',

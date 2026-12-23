@@ -1,0 +1,49 @@
+width = 0
+enabled = false
+
+def conditions() (
+  return false
+)
+
+// the dock calls this every frame, so the segment can come back after it was empty
+def scan() (
+  running_windows = Windows().filter(win -> (win.window.shown == true)).sort("id")
+  self.enabled = running_windows.len > 0
+  self.width = running_windows.len * 50 - 10
+)
+
+def main() (
+  if running_windows.len > 0 (
+    local right_click_menu = [
+      [ "Desktop",
+        "Move To Desktop 1",
+        "Move To Desktop 2",
+        "Move To Desktop 3",
+        "Move To Desktop 4",
+        "Move To Desktop 5"],
+      [ "Tile",
+        "Tile Window To Left",
+        "Tile Window To Right"],
+      "Show File",
+      "-",
+      "Application Info",
+      "View App Errors",
+      "-",
+      "Fullscreen Window",
+      "Minimise Window",
+      "Close Window"
+    ]
+    set_y y
+    change_x 20
+    each win running_windows (
+      file "open" win.uuid "onlyaccess"
+      file "render" 1.7
+      rightclick right_click_menu win.id
+      if onclick (
+        window.focusWindow(win.id)
+      )
+      change_x 50
+      file "close"
+    )
+  )
+)

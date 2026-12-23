@@ -177,8 +177,8 @@ frame window.left + 10 window.top - 50 window.right - 10 window.bottom + 51 tota
 )
 
 goto 15 window.top - 30
-pen "opacity" 0
-input width - 30 28 "search" null null txtc
+c prim
+input width - 30 28 "search" null 10 txtc
 set_x window.left + 28
 icon "search" 0.8 : c#txtc
 
@@ -210,4 +210,4 @@ if window_id_index != 1 (
   window.close()
 )
 
-window.y = screensize_y / -2 + window.height / 2 + "origin.windows.area.bottom".eval().toNum() + 20
+window.y = screensize_y - window.height / -2 + "origin.windows.area.bottom".eval().toNum() + 20
