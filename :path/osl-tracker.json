@@ -1,6 +1,6 @@
 {
-  "lastUpdated": "2026-09-18T02:52:54.992Z",
-  "totalScripts": 108,
+  "lastUpdated": "2026-12-23T18:07:16.533Z",
+  "totalScripts": 107,
   "scripts": {
     "calc.osl": {
       "name": "calc.osl",
@@ -75,12 +75,12 @@
     "exit.osl": {
       "name": "exit.osl",
       "firstAdded": "2025-07-20T23:43:22.364Z",
-      "lastModified": "2026-09-18T01:41:15.730Z",
-      "changeCount": 7,
-      "size": 116,
-      "hash": "c33785ace8a407efe0bef1796cfc2a7c",
+      "lastModified": "2026-12-23T17:40:00.724Z",
+      "changeCount": 8,
+      "size": 15,
+      "hash": "ed63417815f8d8832a90ad2b892248d1",
       "status": "active",
-      "lastModifiedUnix": 1789695675730
+      "lastModifiedUnix": 1798047600724
     },
     "get_key.osl": {
       "name": "get_key.osl",
@@ -115,22 +115,22 @@
     "help.osl": {
       "name": "help.osl",
       "firstAdded": "2025-07-20T23:43:22.365Z",
-      "lastModified": "2026-09-18T01:34:46.404Z",
-      "changeCount": 9,
-      "size": 2004,
-      "hash": "4716cbc11b8d91d7fda08768d6526582",
+      "lastModified": "2026-12-23T17:40:01.165Z",
+      "changeCount": 10,
+      "size": 1191,
+      "hash": "dcc664ff0bf15fd70690dd26ca69520f",
       "status": "active",
-      "lastModifiedUnix": 1789695286404
+      "lastModifiedUnix": 1798047601165
     },
     "htop.osl": {
       "name": "htop.osl",
       "firstAdded": "2025-07-20T23:43:22.366Z",
-      "lastModified": "2026-09-18T01:53:38.590Z",
-      "changeCount": 8,
-      "size": 156,
-      "hash": "1b293f59a10c55df1eb2e7705fcf8369",
+      "lastModified": "2026-12-23T17:40:00.717Z",
+      "changeCount": 9,
+      "size": 489,
+      "hash": "d6b1492f888954a0d155d24edb5c5cbd",
       "status": "active",
-      "lastModifiedUnix": 1789696418590
+      "lastModifiedUnix": 1798047600717
     },
     "info.osl": {
       "name": "info.osl",
@@ -405,12 +405,12 @@
     "vi.osl": {
       "name": "vi.osl",
       "firstAdded": "2025-08-27T02:19:09.291Z",
-      "lastModified": "2026-09-18T02:09:15.628Z",
-      "changeCount": 10,
-      "size": 59,
-      "hash": "d686a9bb608e8ffff8c3fa98194a8e43",
+      "lastModified": "2026-12-23T17:50:42.291Z",
+      "changeCount": 11,
+      "size": 8829,
+      "hash": "92a945e8519595af2f6c15a47d1768a4",
       "status": "active",
-      "lastModifiedUnix": 1789697355628
+      "lastModifiedUnix": 1798048242291
     },
     "durl.osl": {
       "name": "durl.osl",
@@ -425,12 +425,12 @@
     "mount.osl": {
       "name": "mount.osl",
       "firstAdded": "2025-09-30T00:25:05.954Z",
-      "lastModified": "2025-10-07T22:33:37.499Z",
-      "changeCount": 5,
-      "size": 836,
-      "hash": "4f51f032b016d06cdd0670461d6ca549",
+      "lastModified": "2026-12-23T16:26:02.626Z",
+      "changeCount": 6,
+      "size": 1378,
+      "hash": "a93cc290b1345e553671880154a4761a",
       "status": "active",
-      "lastModifiedUnix": 1759876417499
+      "lastModifiedUnix": 1798043162626
     },
     "umount.osl": {
       "name": "umount.osl",
@@ -449,8 +449,9 @@
       "changeCount": 7,
       "size": 10483,
       "hash": "b52e02f62fad60d3c21ffe66379ae291",
-      "status": "active",
-      "lastModifiedUnix": 1789699974716
+      "status": "removed",
+      "lastModifiedUnix": 1789699974716,
+      "removedDate": "2026-12-23T18:07:16.533Z"
     },
     "sre.osl": {
       "name": "sre.osl",
@@ -525,21 +526,21 @@
     "onboot.osl": {
       "name": "onboot.osl",
       "firstAdded": "2025-10-03T21:09:32.253Z",
-      "lastModifiedUnix": 1789613015758,
-      "lastModified": "2026-09-17T02:43:35.758Z",
-      "changeCount": 6,
-      "size": 1890,
-      "hash": "bfd6c76b7ac4b1244c30bb528ed8e81e",
+      "lastModifiedUnix": 1798047601186,
+      "lastModified": "2026-12-23T17:40:01.186Z",
+      "changeCount": 7,
+      "size": 1943,
+      "hash": "145e6315d49deba5d89c52baa24a00fd",
       "status": "active"
     },
     "origin.osl": {
       "name": "origin.osl",
       "firstAdded": "2025-10-03T21:32:32.787Z",
-      "lastModifiedUnix": 1789613015760,
-      "lastModified": "2026-09-17T02:43:35.760Z",
-      "changeCount": 6,
-      "size": 330,
-      "hash": "7a56a942a1dbc65c239053afbf916e6b",
+      "lastModifiedUnix": 1798047601200,
+      "lastModified": "2026-12-23T17:40:01.200Z",
+      "changeCount": 7,
+      "size": 379,
+      "hash": "439405b0e3d30eaf4416598d27929f23",
       "status": "active"
     },
     "wallpaperctl.osl": {
@@ -1065,32 +1066,32 @@
     "top.osl": {
       "name": "top.osl",
       "firstAdded": "2026-09-18T01:42:56.611Z",
-      "lastModifiedUnix": 1789698236018,
-      "lastModified": "2026-09-18T02:23:56.018Z",
-      "changeCount": 11,
-      "size": 16472,
-      "hash": "7fe0a908f6437db08bffee20f655624d",
+      "lastModifiedUnix": 1798047834618,
+      "lastModified": "2026-12-23T17:43:54.618Z",
+      "changeCount": 12,
+      "size": 52,
+      "hash": "ef8c622ee252fe821b68f8d9af7d8af3",
       "status": "active"
     },
     "vim.osl": {
       "name": "vim.osl",
       "firstAdded": "2026-09-18T02:12:39.994Z",
-      "lastModifiedUnix": 1789698462913,
-      "lastModified": "2026-09-18T02:27:42.913Z",
-      "changeCount": 5,
-      "size": 45904,
-      "hash": "68420b2df90caa9431985eea9316d03c",
+      "lastModifiedUnix": 1798047600697,
+      "lastModified": "2026-12-23T17:40:00.697Z",
+      "changeCount": 6,
+      "size": 58,
+      "hash": "1e54120db6042a52c7026ab6ec8d9d60",
       "status": "active"
     }
   },
-  "totalActiveScripts": 108,
-  "totalRemovedScripts": 0,
+  "totalActiveScripts": 107,
+  "totalRemovedScripts": 1,
   "statistics": {
     "mostChangedScript": {
       "name": "ls.osl",
-      "changeCount": 16
+      "changeCount": 17
     },
-    "totalChanges": 363,
-    "averageChangesPerScript": 3.36
+    "totalChanges": 463,
+    "averageChangesPerScript": 4.33
   }
 }
