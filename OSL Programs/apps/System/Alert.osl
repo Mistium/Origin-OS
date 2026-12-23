@@ -311,7 +311,7 @@ switch type (
     break
 )
 
-// close if not the top window. permission dialogs stack instead, an app can ask for several in one setup
+// close if not the top window. an app can ask for several permissions, so those stack
 if window_id_index != 1 and type != "permission" and type != "save_directory" (
   window.close()
 )
