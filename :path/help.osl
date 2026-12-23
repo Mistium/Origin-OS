@@ -23,12 +23,7 @@ if args.len == 0 (
     terminal.writeLine("  " ++ row)
   )
   terminal.writeLine("")
-  terminal.writeLine([global_accent, "shell", txtc, "  pipes a | b, redirects > and >>, background &, substitution (cmd), aliases, tab completion"])
-  terminal.writeLine([global_accent, "tmux", txtc, "  prefix ctrl+b then:  % split left/right   \" split top/bottom   x kill pane   z zoom   o next pane   arrows move"])
-  terminal.writeLine("      c new window   n/p next/previous window   0-9 select window   & kill window   , rename   { } swap   ctrl/alt+arrows resize   ? all keys")
-  terminal.writeLine([global_accent, "keys", txtc, "  ctrl+c interrupt   ctrl+l clear   ctrl+a/e line start/end   ctrl+u clear line   ctrl+= / ctrl+- font size   up/down history"])
-  terminal.writeLine("      click a pane to focus it, drag a divider to resize it, click a window name in the status bar")
-  terminal.writeLine([global_accent, "shell", txtc, "  this shell is ~/:path/rush.osl; name another script in ~/:path/default_shell.txt to run it instead"])
+  terminal.writeLine([global_accent, "shell", txtc, "  pipes a | b, redirects > and >>, background &, substitution (cmd), aliases"])
   return
 )
 local url = "https://raw.githubusercontent.com/RoturTW/.rsh/refs/heads/main/spec/" ++ args[1] ++ ".md"

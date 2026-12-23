@@ -327,6 +327,7 @@ def "system" (
       if onclick (
         boot_apps = [
           "origin/(a) system/system apps/originWM.osl",
+          "origin/(a) system/system apps/Desktop.osl",
           "origin/(a) system/docks/Dock.osl",
           "origin/(a) system/system apps/Quick_Settings.osl"
         ]
@@ -675,6 +676,7 @@ def "appearance" (
         segments = [
           "Origin/(A) System/Docks/Modules/main.ode",
           "Origin/(A) System/Docks/Modules/applications.ode",
+          "Origin/(A) System/Docks/Modules/running.ode",
           "Origin/(A) System/Docks/Modules/folders.ode",
           "Origin/(A) System/Docks/Modules/time.ode",
           "Origin/(A) System/Docks/Modules/battery.ode"

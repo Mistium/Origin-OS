@@ -145,13 +145,15 @@ if !on_mobile (
 )
 
 segments = user.origin_dock
-local running_osl = "Origin/(A) System/Docks/Modules/running.osl"
 if typeof(segments) == "array" and user.origin_dock_restored != true (
   // v7.00 took the running apps out of saved docks, put them back once
-  local at = segments.index("Origin/(A) System/Docks/Modules/applications.osl")
-  if at > 0 and !segments.contains(running_osl) (
-    void segments.insert(at + 1, running_osl)
-    network "update" "origin_dock" segments
+  local modules = "Origin/(A) System/Docks/Modules/"
+  each ext [".osl", ".ode"] (
+    local at = segments.index(modules ++ "applications" ++ ext)
+    if at > 0 and !segments.contains(modules ++ "running.osl") and !segments.contains(modules ++ "running.ode") (
+      void segments.insert(at + 1, modules ++ "running" ++ ext)
+      network "update" "origin_dock" segments
+    )
   )
   network "update" "origin_dock_restored" true
 )

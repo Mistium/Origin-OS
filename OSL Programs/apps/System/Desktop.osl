@@ -5,6 +5,7 @@ permission "request" "windows"
 permission "request" "javascript"
 
 window.no_desktop = true
+window.desktop_layer = true
 
 app_positions = {}
 

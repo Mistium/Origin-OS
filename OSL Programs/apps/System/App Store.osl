@@ -40,12 +40,16 @@ install_icon = null
 // a paid app answers its download with 402 and a page to approve the payment on
 paying = null
 pay_next = 0
+pay_checked = null
 
 def checkPayment() (
-  pay_next = timer + 2
+  // the answer sets this back to 2 seconds
+  pay_next = timer + 10
+  pay_checked = paying.request
   void requests.getAsync("https://api.rotur.dev/v2/payment-requests/" ++ encodeURIComponent(paying.request))
     .then(resp -> (
-      if paying == null or typeof(resp.body) != "object" (
+      pay_next = timer + 2
+      if paying == null or paying.request != pay_checked or typeof(resp.body) != "object" (
         return
       )
       local status = resp.body.status ?? "pending"
@@ -72,7 +76,6 @@ def installApp(cur, page_data, message) (
     .then(resp -> (
       if resp.status == 402 and typeof(resp.body) == "object" and resp.body.approve_url != null (
         paying = {cur: install_cur, message: install_msg, request: resp.body.payment_request.toStr()}
-        pay_next = timer + 2
         http "newtab" resp.body.approve_url
         return
       )
@@ -340,6 +343,8 @@ frame window.left window.top - 45 window.right window.bottom page_len (
         ) else (
           msg = "Update"
         )
+      ) else if paying != null and paying.cur.title == cur.title (
+        msg = "Waiting for payment..."
       ) else if cur.price > 0 and !my_apps.contains(cur.title.toLower()) (
         msg = "Buy (" ++ cur.price ++ " rc)"
       ) else (
@@ -355,7 +360,7 @@ frame window.left window.top - 45 window.right window.bottom page_len (
           file "open" "~/Applications/" ++ cur.title ++ ".osl" "onlyaccess"
           file "start"
           file "close"
-        ) else if !msg.startsWith("Buy ") or "Are you sure you want to buy this app?".confirm() (
+        ) else if msg != "Waiting for payment..." and (!msg.startsWith("Buy ") or "Are you sure you want to buy this app?".confirm()) (
           installApp(cur, page_data, "Installed to " ++ username ++ "/Applications")
 
           save_data[cur.title] = cur.version
